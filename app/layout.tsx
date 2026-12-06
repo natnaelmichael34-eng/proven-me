@@ -3,8 +3,8 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Proven Me | AI Study Companion",
-  description: "Study smarter with AI-powered explanations, podcasts, quizzes, and saved progress.",
+  title: "NOVIX AI | Intelligence, Put to Work",
+  description: "NOVIX AI builds practical AI assistants and automations for modern service businesses.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
