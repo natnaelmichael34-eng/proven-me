@@ -1,5 +1,89 @@
-import Link from "next/link";
+"use client";
 
-const features=[['Study Guide → Podcast','Turn notes into a clear audio lesson you can review anywhere.'],['AI Tutor','Ask follow-up questions and keep the context of your study session.'],['Problem Solver','Work through school problems with step-by-step explanations.'],['Smart Quizzes','Generate focused practice questions from what you are learning.'],['Saved Progress','Keep lessons, quiz results, notes, and study history together.'],['One Dashboard','See what you finished, what is next, and where your study time is going.']];
-const tools=[['AI Tutor','/tutor'],['Study Guides','/guides'],['Podcasts','/podcasts'],['Quizzes','/quizzes'],['Problem Solver','/solver'],['Progress','/progress']];
-export default function Home(){return <main className="page"><div className="orb orbOne"/><div className="orb orbTwo"/><div className="container"><nav className="nav"><Link className="logo" href="/">Proven<span>Me</span></Link><div className="navlinks"><Link href="#features">Features</Link><Link href="#tools">Tools</Link><Link href="/sign-in">Sign in</Link><Link className="navCta" href="/sign-up">Get started</Link></div></nav><section className="hero"><div><div className="eyebrow"><span className="pulse"/> AI study workspace</div><h1>Learn smarter.<br/><span>Feel prepared.</span></h1><p>Proven Me brings AI tutoring, study guides, podcasts, quizzes, problem solving, and progress tracking into one calm workspace built for learning.</p><div className="actions"><Link className="btn primary" href="/sign-up">Create your account <span>→</span></Link><Link className="btn" href="#features">Explore Proven Me</Link></div><div className="trustRow"><span>✦ AI-powered</span><span>•</span><span>Built for students</span><span>•</span><span>Save your progress</span></div></div><div className="heroVisual"><div className="glowRing"/><div className="glass dashboard"><div className="windowTop"><div className="windowDots"><i/><i/><i/></div><span>Today</span><span className="status">● Focus mode</span></div><div className="dashboardBody"><div className="miniGreeting">GOOD MORNING</div><h2>Keep the momentum.</h2><div className="progressCard"><div><span>Weekly progress</span><strong>72%</strong></div><div className="progressBar"><span/></div><small>3 of 5 study sessions completed</small></div><div className="studyCards"><div className="studyCard active"><div className="icon">✦</div><div><b>AI Study Guide</b><small>Biology · Cell Structure</small></div><span>18 min</span></div><div className="studyCard"><div className="icon">◉</div><div><b>Podcast ready</b><small>Your lesson is ready to listen</small></div><span>▶</span></div><div className="studyCard"><div className="icon">✓</div><div><b>Practice quiz</b><small>5 questions waiting</small></div><span>→</span></div></div></div></div><div className="floatingBadge badgeTop">✦ <span>AI tutor online</span></div><div className="floatingBadge badgeBottom"><b>+18 min</b><span>focused today</span></div></div></section><section id="features" className="featuresSection"><div className="sectionIntro"><div><div className="eyebrow">Everything in one system</div><h2>Less switching.<br/><span>More learning.</span></h2></div><p>One place for the work that normally gets scattered across tabs, notes, videos, and apps. Humanity invented browser tabs and immediately regretted it.</p></div><div className="features">{features.map(([title,text],i)=><article className="glass feature" key={title}><div className="featureNumber">0{i+1}</div><h3>{title}</h3><p>{text}</p><span className="featureArrow">↗</span></article>)}</div></section><section id="tools" className="featuresSection"><div className="sectionIntro"><div><div className="eyebrow">Your study toolkit</div><h2>Everything you need.<br/><span>One workspace.</span></h2></div><p>Jump directly into the part of studying you need. The site now has real destinations instead of one lonely landing page pretending to be an entire product.</p></div><div className="features">{tools.map(([title,href],i)=><Link className="glass feature" href={href} key={title}><div className="featureNumber">0{i+1}</div><h3>{title}</h3><p>Open the dedicated Proven Me workspace.</p><span className="featureArrow">↗</span></Link>)}</div></section><section className="bottomCta glass"><div><div className="eyebrow">Start learning with intention</div><h2>Your next study session starts here.</h2></div><Link className="btn primary" href="/sign-up">Get started <span>→</span></Link></section><footer className="footer"><span>ProvenMe</span><span>AI study companion</span></footer></div></main>}
+import { FormEvent, useState } from "react";
+
+const services = [
+  ["01", "AI Website Assistants", "Answer customer questions around the clock and turn visitors into qualified leads."],
+  ["02", "Appointment Requests", "Capture service requests and preferred times so your team can follow up faster."],
+  ["03", "Business Automations", "Reduce repetitive admin with thoughtful workflows for enquiries and follow-ups."],
+];
+
+export default function Home() {
+  const [message, setMessage] = useState("");
+  const [reply, setReply] = useState("Hi, I’m the NOVIX AI demo assistant. Ask me how AI can help a small business.");
+  const [loading, setLoading] = useState(false);
+
+  async function askAssistant(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!message.trim() || loading) return;
+    const question = message.trim();
+    setLoading(true);
+    setReply("");
+    try {
+      const response = await fetch("/api/assistant", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: question }),
+      });
+      const data = await response.json();
+      setReply(data.reply || data.error || "I couldn’t complete that request. Please try again.");
+    } catch {
+      setReply("The demo assistant is temporarily unavailable. Please try again.");
+    } finally {
+      setLoading(false);
+      setMessage("");
+    }
+  }
+
+  return (
+    <main>
+      <div className="ambient ambientOne" />
+      <div className="ambient ambientTwo" />
+      <div className="shell">
+        <header className="nav">
+          <a className="brand" href="#" aria-label="NOVIX AI home"><span className="brandMark">N</span>NOVIX<span className="brandLight">AI</span></a>
+          <nav><a href="#services">Solutions</a><a href="#how">How it works</a><a href="#demo">AI demo</a></nav>
+          <a className="navButton" href="#contact">Let’s talk <span>↗</span></a>
+        </header>
+
+        <section className="hero">
+          <div className="heroCopy">
+            <div className="eyebrow"><i /> INTELLIGENT SYSTEMS FOR MODERN BUSINESS</div>
+            <h1>Make your business<br /><span>work smarter.</span></h1>
+            <p className="heroLead">NOVIX AI builds practical AI assistants and automations that help service businesses respond faster, capture more opportunities, and spend less time on repetitive work.</p>
+            <div className="heroActions"><a className="button buttonPrimary" href="#services">Explore solutions <span>↗</span></a><a className="textLink" href="#demo">Try the AI demo <span>↓</span></a></div>
+            <div className="heroFoot"><span>AI THAT WORKS FOR PEOPLE</span><span className="footLine" /><span>BUILT FOR BUSINESS</span></div>
+          </div>
+          <div className="heroArt" aria-label="Abstract silver NOVIX AI brand artwork">
+            <div className="orbit orbitA" /><div className="orbit orbitB" /><div className="core"><span>N</span><small>NOVIX AI</small></div>
+            <div className="artTag tagTop"><b>01 / RESPOND</b><span>Always-on assistance</span></div>
+            <div className="artTag tagBottom"><b>02 / AUTOMATE</b><span>Less repetitive work</span></div>
+          </div>
+        </section>
+
+        <section className="ticker" aria-label="NOVIX AI capabilities"><span>AI ASSISTANTS</span><i>✳</i><span>SMART WORKFLOWS</span><i>✳</i><span>LEAD CAPTURE</span><i>✳</i><span>BETTER CUSTOMER EXPERIENCES</span></section>
+
+        <section id="services" className="section">
+          <div className="sectionHead"><div><div className="eyebrow">WHAT WE BUILD / 001</div><h2>Technology that<br /><span>moves work forward.</span></h2></div><p>Not AI for the sake of AI. Focused tools that solve real operational problems and fit the way your business already works.</p></div>
+          <div className="serviceGrid">{services.map(([number, title, description]) => <article className="serviceCard" key={number}><div className="serviceTop"><span>{number}</span><span>↗</span></div><h3>{title}</h3><p>{description}</p><div className="cardRule" /></article>)}</div>
+        </section>
+
+        <section id="how" className="process">
+          <div className="eyebrow">A CLEARER WAY TO WORK / 002</div><h2>Simple by design.<br /><span>Useful by default.</span></h2>
+          <div className="steps"><div><b>01</b><h3>Understand</h3><p>We identify the repetitive tasks and customer questions slowing your team down.</p></div><div><b>02</b><h3>Build</h3><p>We shape an assistant or workflow around your actual services and business process.</p></div><div><b>03</b><h3>Improve</h3><p>We review how it performs and refine the experience as your needs change.</p></div></div>
+        </section>
+
+        <section id="demo" className="demoSection">
+          <div className="demoIntro"><div className="eyebrow">INTERACTIVE PREVIEW / 003</div><h2>Meet your new<br /><span>first response.</span></h2><p>Try the NOVIX AI assistant preview. Ask about customer support, appointment requests, or automating everyday tasks.</p></div>
+          <div className="chatPanel"><div className="chatHeader"><div className="statusDot" /><div><b>NOVIX AI ASSISTANT</b><small>LIVE PRODUCT PREVIEW</small></div><span className="chatVersion">DEMO 01</span></div><div className="chatBody"><div className="assistantAvatar">N</div><div className="chatBubble">{reply || (loading ? "Thinking through that..." : "")}</div></div><form className="chatForm" onSubmit={askAssistant}><input value={message} onChange={event => setMessage(event.target.value)} placeholder="Ask how AI can help your business..." aria-label="Message the NOVIX AI demo assistant" maxLength={1000} /><button disabled={loading || !message.trim()}>{loading ? "..." : "SEND ↗"}</button></form><p className="demoNote">Preview only. This demo does not book appointments or access customer records.</p></div>
+        </section>
+
+        <section id="contact" className="contact">
+          <div><div className="eyebrow">YOUR NEXT STEP / 004</div><h2>Build a smarter<br /><span>way to work.</span></h2><p>Tell us what slows your business down. We’ll start with the problem, then find the right solution.</p></div>
+          <a className="button buttonPrimary" href="mailto:hello@novixai.com?subject=NOVIX%20AI%20consultation">Start a conversation <span>↗</span></a>
+        </section>
+        <footer className="footer"><a className="brand" href="#"><span className="brandMark">N</span>NOVIX<span className="brandLight">AI</span></a><span>INTELLIGENCE, PUT TO WORK.</span><span>© {new Date().getFullYear()} NOVIX AI</span></footer>
+      </div>
+    </main>
+  );
+}
