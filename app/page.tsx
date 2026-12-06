@@ -80,7 +80,7 @@ export default function Home() {
 
         <section id="contact" className="contact">
           <div><div className="eyebrow">YOUR NEXT STEP / 004</div><h2>Build a smarter<br /><span>way to work.</span></h2><p>Tell us what slows your business down. We’ll start with the problem, then find the right solution.</p></div>
-          <a className="button buttonPrimary" href="mailto:hello@novixai.com?subject=NOVIX%20AI%20consultation">Start a conversation <span>↗</span></a>
+          <a className="button buttonPrimary" href="#demo">Try the AI assistant <span>↗</span></a>
         </section>
         <footer className="footer"><a className="brand" href="#"><span className="brandMark">N</span>NOVIX<span className="brandLight">AI</span></a><span>INTELLIGENCE, PUT TO WORK.</span><span>© {new Date().getFullYear()} NOVIX AI</span></footer>
       </div>
